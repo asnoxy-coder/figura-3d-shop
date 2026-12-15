@@ -1,0 +1,169 @@
+.figure-stage {
+    --stage-accent: var(--accent, #d85d3e);
+    --stage-ink: var(--ink, #171816);
+    --floor-offset: 6%;
+
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns, 4), minmax(0, 1fr));
+    align-items: stretch;
+    gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+/* One row: canvas + labels. position: relative lets the loader
+   and other layers sit on top of the scene. */
+.figure-stage__row {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--figure-glows);
+}
+
+/* R3F's Canvas renders its own div as the first child,
+   which needs an explicit height or it collapses to 0. The background is
+   transparent so the page background shows through. The floor line is drawn below. */
+.figure-stage__canvas {
+    position: relative;
+    width: 100%;
+    max-height: 80vh;
+    touch-action: pan-x pan-y;
+    background:
+        var(--figure-floor-glows),
+        linear-gradient(
+                to right,
+                transparent,
+                rgba(23, 24, 22, 0.12) 20%,
+                rgba(23, 24, 22, 0.12) 80%,
+                transparent
+            )
+            0 calc(100% - var(--floor-offset)) / 100% 1px no-repeat;
+}
+
+.figure-stage__canvas > div {
+    position: absolute !important;
+    inset: 0;
+}
+
+.figure-stage__canvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+}
+
+/* Label grid: equal columns (--columns comes from JSX),
+   each column centered under its figure. */
+.figure-labels {
+    display: grid;
+    grid-template-columns: repeat(var(--columns, 2), 1fr);
+    flex: 1;
+    min-height: 6.5rem;
+    margin-top: 0.25rem;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: var(--font-body, "Manrope Variable", "Manrope", sans-serif);
+    color: var(--stage-ink);
+    background: color-mix(in srgb, #fff 88%, var(--figure-glow, #d85d3e));
+}
+
+.figure-labels li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 0.5rem;
+    background: color-mix(in srgb, #fff 88%, var(--figure-glow, #d85d3e));
+}
+
+.description {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: rgba(23, 24, 22, 0.62);
+    line-height: 1.4;
+}
+
+.description:empty {
+    display: none;
+}
+
+.figure-labels__link {
+    position: relative;
+    min-height: 44px;
+    padding: 0.5rem 0.25rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.35;
+    transition: color 0.2s ease;
+}
+
+/* The underline grows from the center on hover and focus. */
+.figure-labels__link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    right: 50%;
+    bottom: 6px;
+    height: 2px;
+    background: var(--stage-accent);
+    transition: left 0.25s ease, right 0.25s ease;
+}
+
+.figure-labels__link:hover {
+    color: var(--stage-accent);
+}
+
+.figure-labels__link:hover::after,
+.figure-labels__link:focus-visible::after {
+    left: 0.25rem;
+    right: 0.25rem;
+}
+
+.figure-labels__link:active {
+    transform: translateY(1px);
+}
+
+.figure-labels__link:focus-visible {
+    outline: 2px solid var(--stage-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+@media (max-width: 720px) {
+    .figure-labels__link {
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+    }
+}
+
+@media (max-width: 1000px) {
+    .figure-stage {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .figure-stage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem 1rem;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .figure-labels__link,
+    .figure-labels__link::after {
+        transition: none;
+    }
+}
