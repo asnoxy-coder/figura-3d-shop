@@ -2,6 +2,8 @@
 
 An online store demo for collectible figures. Every figure is a real 3D model that you can rotate right in the browser.
 
+![FIGURA catalog with rotating 3D figures](docs/preview.jpg)
+
 ## Features
 
 - **3D gallery.** Figures are rendered with React Three Fiber in responsive rows (4, 3 or 2 columns depending on screen width).
